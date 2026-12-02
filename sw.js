@@ -1,5 +1,5 @@
-const C='recurrent-v1';
-const SHELL=['./','index.html','wordmark.png','manifest.webmanifest','icon-192.png','apple-touch-icon.png','v/portal.jpg','v/cleancore.jpg'];
+const C='recurrent-v2';
+const SHELL=['./','index.html','wordmark.png','manifest.webmanifest','icon-192.png','apple-touch-icon.png','v/recurrent.jpg','v/cleancore.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{
